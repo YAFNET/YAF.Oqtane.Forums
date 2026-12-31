@@ -186,8 +186,11 @@ await Task.WhenAll(
     {
         var response = await page.GotoAsync("/");
         Check("site: home page of Oqtane", response!.Status == 200);
-        Check("site: the forum module links to the forum", await page.Locator("a[href='/Forums']:has-text('Open the forum')").CountAsync() == 1);
-        await page.Locator("a[href='/Forums']:has-text('Open the forum')").First.ClickAsync();
+        // the content can be shown after the page is loaded, CountAsync does not wait for it
+        var link = page.Locator("a[href='/Forums']:has-text('Open the forum')");
+        await link.First.WaitForAsync();
+        Check("site: the forum module links to the forum", await link.CountAsync() == 1);
+        await link.First.ClickAsync();
         await page.WaitForURLAsync("**/Forums");
         Check("site: the link opens the forum", (await page.ContentAsync()).Contains("Oqtane Test Forum"));
         Check("site: no header of the forum", !response.Headers.ContainsKey("referrer-policy"));
