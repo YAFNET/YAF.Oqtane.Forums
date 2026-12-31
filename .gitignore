@@ -1,0 +1,16 @@
+.vs/
+.idea/
+bin/
+obj/
+*.user
+*.binlog
+*.nupkg
+
+# created by Oqtane and the forum at runtime
+samples/*/Data/
+samples/*/Content/
+samples/*/Packages/
+samples/*/App_Data/
+samples/*/wwwroot/Content/
+samples/*/wwwroot/Packages/
+samples/*/appsettings.json

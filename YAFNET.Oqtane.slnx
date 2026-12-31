@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/YAFNET.Oqtane.Forums/YAFNET.Oqtane.Forums.csproj" />
+    <Project Path="src/YAFNET.Oqtane.Forums.Client/YAFNET.Oqtane.Forums.Client.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/YAF.Oqtane.TestSite/YAF.Oqtane.TestSite.csproj" />
+  </Folder>
+</Solution>

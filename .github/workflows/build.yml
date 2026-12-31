@@ -1,0 +1,67 @@
+name: Build
+
+# Builds the solution, starts the test site with a new database and runs the browser checks (tests/smoke.cs),
+# for every push to main and every pull request.
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Build
+        run: |
+          dotnet build YAFNET.Oqtane.slnx -c Release
+          dotnet build tests/smoke.cs
+
+      - name: Install the browser
+        # the version of Microsoft.Playwright in tests/smoke.cs
+        run: npx --yes playwright@1.66.1 install --with-deps chromium
+
+      - name: Start the test site
+        working-directory: samples/YAF.Oqtane.TestSite
+        env:
+          ASPNETCORE_ENVIRONMENT: Development
+          ASPNETCORE_URLS: http://localhost:44358
+        run: |
+          nohup dotnet bin/Release/net10.0/YAF.Oqtane.TestSite.dll > "$RUNNER_TEMP/site.log" 2>&1 &
+          curl --silent --show-error --fail --output /dev/null --retry 60 --retry-delay 1 --retry-all-errors http://localhost:44358/
+
+      - name: Browser checks
+        run: dotnet run --no-build tests/smoke.cs
+
+      - name: Errors in the log of Oqtane
+        if: ${{ !cancelled() }}
+        run: node tests/errors.mjs
+
+      - name: Log of the test site
+        if: failure()
+        run: tail -n 200 "$RUNNER_TEMP/site.log"

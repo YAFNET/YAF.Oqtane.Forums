@@ -1,0 +1,27 @@
+version: 2
+updates:
+- package-ecosystem: nuget
+  # central package management: the versions are in /Directory.Packages.props
+  directory: "/"
+  schedule:
+    interval: daily
+    time: "04:00"
+  open-pull-requests-limit: 10
+  groups:
+    # all Oqtane packages share $(OqtaneVersion), update them in one pull request
+    oqtane:
+      patterns:
+        - "Oqtane.*"
+    # all YAF.NET packages share $(YafVersion), update them in one pull request
+    yafnet:
+      patterns:
+        - "YAFNET.*"
+  ignore:
+    # a new major version needs a new .NET version too (Oqtane 11: .NET 11), updated by hand
+    - dependency-name: "Oqtane.*"
+      update-types: ["version-update:semver-major"]
+- package-ecosystem: "github-actions"
+  directory: "/"
+  schedule:
+    # Check for updates to GitHub Actions every week
+    interval: "weekly"

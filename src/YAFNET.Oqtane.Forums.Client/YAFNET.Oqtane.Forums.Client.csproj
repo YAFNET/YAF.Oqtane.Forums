@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <!-- Oqtane only finds modules in assemblies with "Oqtane" in the name; the namespace must not have an
+         "Oqtane" part, it would hide the Oqtane namespace -->
+    <RootNamespace>YAF.OqtaneForums</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Oqtane.Client" />
+    <PackageReference Include="Oqtane.Shared" />
+  </ItemGroup>
+
+</Project>

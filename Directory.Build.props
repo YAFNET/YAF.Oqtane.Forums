@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Version>0.1.0</Version>
+    <Authors>Ingo Herbote</Authors>
+    <Copyright>Copyright © YetAnotherForum.NET</Copyright>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+</Project>

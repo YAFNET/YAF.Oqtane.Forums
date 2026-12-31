@@ -1,0 +1,11 @@
+@namespace YAF.OqtaneForums.Modules.Forum
+@inherits ModuleBase
+
+@* a normal link with a full page load: the forum is not a part of the Blazor router *@
+<p>
+    <a class="btn btn-primary" href="/Forums" data-enhance-nav="false" target="_top">Open the forum</a>
+</p>
+@if (PageState.User is null)
+{
+    <p class="text-muted">Log in to this site to take part, the forum uses the same account.</p>
+}
