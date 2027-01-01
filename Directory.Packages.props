@@ -2,7 +2,7 @@
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <OqtaneVersion>10.3.3</OqtaneVersion>
-    <YafVersion>4.2.3</YafVersion>
+    <YafVersion>4.2.4</YafVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="Oqtane.Client" Version="$(OqtaneVersion)" />
@@ -10,11 +10,5 @@
     <PackageVersion Include="Oqtane.Shared" Version="$(OqtaneVersion)" />
     <PackageVersion Include="YAFNET.RazorPages" Version="$(YafVersion)" />
     <PackageVersion Include="YAFNET.Data.Sqlite" Version="$(YafVersion)" />
-    <!-- missing in the dependencies of YAFNET.Core 4.2.3, can be removed with 4.2.4 -->
-    <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.22.0" />
-    <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.22.0" />
-    <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.22.0" />
-    <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.22.0" />
-    <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="1.22.0" />
   </ItemGroup>
 </Project>

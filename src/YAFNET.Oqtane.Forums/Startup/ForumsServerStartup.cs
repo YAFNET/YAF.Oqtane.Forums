@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.OutputCaching;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -43,22 +42,13 @@ public class ForumsServerStartup : IServerStartup
 
         app.RegisterAutofac();
 
-        new RoutedBranchApplicationBuilder(app).UseYafCoreForArea(
+        app.UseYafCoreForArea(
             app.ApplicationServices.GetRequiredService<IServiceLocator>(),
             configureForumRequests: forum =>
             {
                 // Oqtane catches all exceptions, writes them to its log and answers with an empty 200 response:
                 // the error page of the forum has to come first
                 forum.UseExceptionHandler($"/{YafForumsOptions.Area}/Error");
-
-                // Oqtane uses the output cache already, a second one fails if it finds the feature of the first one
-                forum.Use(
-                    (context, next) =>
-                    {
-                        context.Features.Set<IOutputCacheFeature>(null);
-
-                        return next(context);
-                    });
 
                 forum.UseMiddleware<AntiforgeryHeaderMiddleware>();
                 forum.UseMiddleware<AccountRedirectMiddleware>();
