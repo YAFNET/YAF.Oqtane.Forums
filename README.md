@@ -7,7 +7,7 @@
 > This is a preview to try out, **not for production sites**. There is no NuGet package yet, see [Limitations](#limitations).
 
 Runs the [YAF.NET](https://yetanotherforum.net) forum inside an [Oqtane](https://www.oqtane.org) site at `/Forums`.
-The Oqtane users are the accounts of the forum. Built with Oqtane 10.3.3 and YAF.NET 4.2.4 (.NET 10).
+The Oqtane users are the accounts of the forum. Built with Oqtane 10.3.3 and YAF.NET 4.2.5 (.NET 10).
 
 ## Try it
 
@@ -63,6 +63,6 @@ forum, and don't delete it later. The same applies to every other forum user wit
   name is a new forum user.
 - Only tested with SQLite and the default (static) render mode.
 
-## Workarounds for YAF 4.2.4
+## Workarounds for YAF 4.2.5
 
 - `ForumImageStartupFilter`: images are linked without the area.
